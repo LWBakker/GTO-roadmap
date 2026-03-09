@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GTO Roadmap Interactief – Switch Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --green:    #004225;
+  --green2:   #005c35;
+  --dark:     #1C1C1C;
+  --gold:     #C6A75E;
+  --marine:   #1F3A5F;
+  --stone:    #B7B1A3;
+  --offwhite: #F5F3EF;
+  --white:    #FFFFFF;
+  --divider:  #E2DFDA;
+  --danger:   #8B1A1A;
+  --warn:     #7a5200;
+  --font: 'Hanken Grotesk', Calibri, sans-serif;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--offwhite);
+  color:var(--dark);
+  font-family:var(--font);
+  font-size:11pt;
+  line-height:1.4;
+  min-height:100vh;
+}
+
+/* ─── HEADER ─── */
+.header{
+  background:var(--white);
+  border-left:6px solid var(--green);
+  border-bottom:2px solid var(--divider);
+  padding:36px 48px 28px;
+  position:relative;
+}
+.header-eyebrow{
+  font-size:8.5pt;font-weight:700;letter-spacing:3px;
+  text-transform:uppercase;color:var(--stone);margin-bottom:14px;
+}
+.header-top{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:32px;
+  margin-bottom:18px;
+}
+.header h1{
+  font-size:24pt;font-weight:700;color:var(--green);
+  line-height:1.1;margin-bottom:0;
+}
+.header h1 span{color:var(--dark);}
+.header-sub{
+  font-size:10.5pt;color:var(--stone);
+  max-width:500px;line-height:1.5;
+  border-left:2px solid var(--gold);
+  padding-left:12px;
+  margin-top:12px;
+}
+.header-meta-block{
+  flex-shrink:0;
+  background:var(--offwhite);
+  border:1px solid var(--divider);
+  border-top:3px solid var(--green);
+  border-radius:3px;
+  padding:14px 18px;
+  min-width:210px;
+}
+.header-meta-label{
+  font-size:7.5pt;font-weight:700;letter-spacing:2px;
+  text-transform:uppercase;color:var(--stone);
+  margin-bottom:8px;padding-bottom:6px;
+  border-bottom:1px solid var(--divider);
+}
+.header-meta-row{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-size:9pt;padding:5px 0;
+  border-bottom:1px solid var(--divider);gap:14px;
+}
+.header-meta-row:last-child{border-bottom:none;}
+.header-meta-key{color:var(--stone);font-weight:500;white-space:nowrap;}
+.header-meta-val{color:var(--dark);font-weight:700;text-align:right;}
+.header-meta-val.alert{color:#8B1A1A;}
+
+.header-chips{display:flex;flex-wrap:wrap;gap:8px;}
+.chip{
+  background:var(--offwhite);border:1px solid var(--divider);
+  color:var(--dark);font-size:8.5pt;font-weight:500;
+  padding:3px 10px;border-radius:3px;
+  display:inline-flex;align-items:center;gap:5px;
+}
+.chip::before{content:'›';color:var(--gold);font-size:13pt;line-height:0.9;}
+.chip.alert{
+  background:rgba(139,26,26,.05);
+  border-color:rgba(139,26,26,.22);
+  color:#8B1A1A;
+}
+.chip.alert::before{content:'';display:none;}
+
+/* ─── CONTROLS BAR ─── */
+.controls-bar{
+  background:var(--white);
+  border-bottom:1.5px solid var(--divider);
+  padding:16px 48px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 12px rgba(0,0,0,.06);
+}
+.ctrl-group{display:flex;align-items:center;gap:10px;}
+.ctrl-label{
+  font-size:8pt;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--stone);white-space:nowrap;
+}
+
+/* Custom Select */
+.custom-select{position:relative;}
+.custom-select select{
+  appearance:none;-webkit-appearance:none;
+  background:var(--offwhite);
+  border:1px solid var(--divider);
+  color:var(--dark);
+  font-family:var(--font);font-size:9.5pt;font-weight:500;
+  padding:6px 32px 6px 12px;border-radius:3px;cursor:pointer;
+  outline:none;transition:border-color .2s;min-width:160px;
+}
+.custom-select select:focus{border-color:var(--green);}
+.custom-select::after{
+  content:'▾';position:absolute;right:10px;top:50%;
+  transform:translateY(-50%);color:var(--green);
+  font-size:11px;pointer-events:none;
+}
+
+/* Progress slider */
+.slider-wrap{display:flex;align-items:center;gap:10px;}
+.slider-wrap input[type=range]{
+  -webkit-appearance:none;appearance:none;
+  width:160px;height:5px;
+  background:linear-gradient(to right,var(--green) 0%,var(--green) var(--pct,0%),var(--divider) var(--pct,0%),var(--divider) 100%);
+  border-radius:3px;outline:none;cursor:pointer;
+}
+.slider-wrap input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none;
+  width:16px;height:16px;border-radius:50%;
+  background:var(--green);border:2px solid var(--white);
+  box-shadow:0 1px 4px rgba(0,0,0,.25);cursor:pointer;
+  transition:transform .15s;
+}
+.slider-wrap input[type=range]::-webkit-slider-thumb:hover{transform:scale(1.2);}
+.slider-val{
+  font-size:9pt;font-weight:700;color:var(--green);
+  min-width:36px;text-align:right;
+}
+.ctrl-divider{width:1px;height:28px;background:var(--divider);}
+
+/* View toggle */
+.view-toggle{display:flex;border:1px solid var(--divider);border-radius:3px;overflow:hidden;}
+.view-btn{
+  background:transparent;border:none;cursor:pointer;
+  padding:6px 14px;font-family:var(--font);font-size:9pt;font-weight:500;
+  color:var(--stone);transition:all .2s;
+}
+.view-btn.active{background:var(--green);color:#fff;}
+.view-btn:hover:not(.active){background:var(--offwhite);color:var(--dark);}
+
+/* ─── MAIN ─── */
+.main{max-width:1200px;margin:0 auto;padding:36px 48px 60px;}
+
+/* ─── SECTION HEADER ─── */
+.sh{
+  display:flex;justify-content:space-between;align-items:baseline;
+  border-bottom:1.5px solid var(--green);
+  padding-bottom:7px;margin-bottom:20px;margin-top:44px;
+}
+.sh:first-child{margin-top:0;}
+.sh h2{font-size:14pt;font-weight:700;color:var(--green);}
+.sh-tag{font-size:8pt;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--stone);}
+
+/* ─── TIMELINE VISUAL ─── */
+.tl-bar{
+  display:flex;height:54px;border-radius:4px;overflow:hidden;
+  border:1px solid var(--divider);margin-bottom:6px;position:relative;
+}
+.tl-seg{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  font-size:8.5pt;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;
+  border-right:2px solid var(--offwhite);cursor:pointer;transition:filter .2s;
+  position:relative;user-select:none;
+}
+.tl-seg:last-child{border-right:none;}
+.tl-seg:hover{filter:brightness(1.1);}
+.tl-seg.active-seg::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:rgba(255,255,255,.7);
+}
+.ts1{background:var(--green);color:#fff;}
+.ts2{background:var(--green2);color:#fff;}
+.ts3{background:var(--marine);color:#fff;}
+.ts4{background:var(--gold);color:var(--dark);}
+.tl-seg.dimmed{opacity:.35;}
+
+.tl-labels{display:flex;margin-bottom:24px;}
+.tl-lbl{flex:1;font-size:8pt;color:var(--stone);text-align:center;padding-top:4px;}
+
+/* Progress overlay on timeline */
+.tl-progress{
+  position:absolute;top:0;left:0;height:100%;
+  background:rgba(255,255,255,.15);
+  transition:width .4s cubic-bezier(.4,0,.2,1);
+  pointer-events:none;
+}
+
+/* ─── SPRINT GRID / DETAIL ─── */
+.sprint-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2px;}
+.sprint-card{
+  background:var(--white);border:1px solid var(--divider);
+  border-top:3px solid transparent;padding:20px;
+  transition:all .25s;cursor:pointer;position:relative;
+}
+.sprint-card:first-child{border-radius:4px 0 0 4px;}
+.sprint-card:last-child{border-radius:0 4px 4px 0;}
+.sprint-card+.sprint-card{border-left:none;}
+.sprint-card.sc1{border-top-color:var(--green);}
+.sprint-card.sc2{border-top-color:var(--green2);}
+.sprint-card.sc3{border-top-color:var(--marine);}
+.sprint-card.sc4{border-top-color:var(--gold);}
+.sprint-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08);z-index:2;}
+.sprint-card.expanded{
+  box-shadow:0 6px 32px rgba(0,0,0,.12);
+  z-index:3;
+}
+.sprint-card.dimmed-card{opacity:.4;filter:grayscale(.6);}
+
+.sc-eyebrow{font-size:7.5pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.sc1 .sc-eyebrow{color:var(--green);}
+.sc2 .sc-eyebrow{color:var(--green2);}
+.sc3 .sc-eyebrow{color:var(--marine);}
+.sc4 .sc-eyebrow{color:var(--gold);}
+
+.sc-title{font-size:12pt;font-weight:700;color:var(--dark);margin-bottom:3px;}
+.sc-dates{font-size:8pt;color:var(--stone);margin-bottom:12px;}
+
+/* Mini progress bar per sprint card */
+.sc-progress{
+  height:3px;background:var(--divider);border-radius:2px;
+  margin-bottom:12px;overflow:hidden;
+}
+.sc-progress-fill{height:100%;border-radius:2px;transition:width .5s ease;}
+.sc1 .sc-progress-fill{background:var(--green);}
+.sc2 .sc-progress-fill{background:var(--green2);}
+.sc3 .sc-progress-fill{background:var(--marine);}
+.sc4 .sc-progress-fill{background:var(--gold);}
+
+/* Tasks */
+.task-list{list-style:none;}
+.task-item{
+  display:flex;align-items:flex-start;gap:8px;
+  margin-bottom:8px;font-size:9.5pt;line-height:1.4;color:#4a4a4a;
+  transition:opacity .2s;
+}
+.task-item::before{content:'›';color:var(--gold);font-size:13pt;line-height:1;flex-shrink:0;margin-top:-1px;}
+.task-item.done{opacity:.5;text-decoration:line-through;}
+.task-item strong{color:var(--dark);font-weight:600;display:block;}
+.task-item.hidden-task{display:none;}
+
+/* Expand arrow */
+.sc-expand{
+  position:absolute;bottom:12px;right:12px;
+  width:22px;height:22px;border-radius:50%;
+  background:var(--offwhite);border:none;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;
+  font-size:10px;color:var(--stone);transition:all .2s;
+}
+.sc-expand:hover{background:var(--green);color:#fff;}
+.sprint-card.expanded .sc-expand{background:var(--green);color:#fff;transform:rotate(180deg);}
+
+/* Expanded detail panel */
+.sprint-detail{
+  display:none;
+  background:var(--white);
+  border:1px solid var(--divider);
+  border-top:none;
+  border-radius:0 0 4px 4px;
+  padding:20px 24px;
+  margin-top:-2px;
+  animation:slideDown .25s ease;
+}
+.sprint-detail.visible{display:block;}
+@keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}
+
+.detail-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px;}
+.detail-col h4{
+  font-size:8.5pt;font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;color:var(--stone);
+  margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid var(--divider);
+}
+.detail-doc{
+  display:flex;align-items:center;gap:8px;
+  padding:5px 0;border-bottom:1px solid var(--offwhite);
+  font-size:9.5pt;color:#4a4a4a;
+}
+.detail-doc:last-child{border-bottom:none;}
+.detail-doc span{font-size:12px;}
+.detail-doc strong{color:var(--dark);font-weight:600;}
+.detail-risk{
+  padding:6px 0;border-bottom:1px solid var(--offwhite);
+  font-size:9.5pt;color:#4a4a4a;
+}
+.detail-risk:last-child{border-bottom:none;}
+.detail-risk strong{color:var(--dark);display:block;font-weight:600;}
+
+/* ─── MILESTONE TRACK ─── */
+.ms-track{
+  display:flex;align-items:center;gap:0;
+  position:relative;margin-bottom:8px;
+}
+.ms-connector{flex:1;height:2px;background:var(--divider);position:relative;}
+.ms-connector.passed{background:var(--green);}
+.ms-connector::after{
+  content:'';position:absolute;right:0;top:-3px;
+  width:8px;height:8px;border-radius:50%;background:var(--divider);
+}
+.ms-connector.passed::after{background:var(--green);}
+
+.ms-dot{
+  width:38px;height:38px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;cursor:pointer;
+  border:2px solid var(--divider);background:var(--white);
+  transition:all .25s;position:relative;z-index:2;
+}
+.ms-dot:hover{transform:scale(1.1);}
+.ms-dot.ms-passed{border-color:var(--green);background:rgba(0,66,37,.08);}
+.ms-dot.ms-active{border-color:var(--gold);background:rgba(198,167,94,.12);
+  box-shadow:0 0 0 4px rgba(198,167,94,.2);}
+.ms-dot.ms-critical{border-color:#c94040;background:rgba(139,0,0,.06);}
+
+.ms-labels{display:flex;gap:0;margin-bottom:32px;}
+.ms-label-wrap{
+  width:38px;flex-shrink:0;text-align:center;
+}
+.ms-label-wrap + .ms-connector-space{flex:1;}
+.ms-lbl{font-size:7.5pt;color:var(--stone);margin-top:4px;line-height:1.3;}
+.ms-lbl strong{color:var(--dark);display:block;font-size:8.5pt;font-weight:600;}
+
+/* Milestone track layout */
+.ms-row{display:grid;grid-template-columns:38px 1fr 38px 1fr 38px 1fr 38px 1fr 38px;align-items:center;margin-bottom:4px;}
+
+.ms-info-strip{
+  display:none;
+  background:var(--white);border:1px solid var(--divider);border-radius:4px;
+  padding:16px 20px;margin-bottom:16px;
+  animation:slideDown .2s ease;
+  border-left:4px solid var(--green);
+}
+.ms-info-strip.visible{display:flex;gap:20px;align-items:flex-start;}
+.ms-info-strip.ms-s-critical{border-left-color:#c94040;}
+.ms-info-strip.ms-s-gold{border-left-color:var(--gold);}
+.ms-info-date{font-size:8pt;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--stone);white-space:nowrap;}
+.ms-info-body h4{font-size:11pt;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.ms-info-body p{font-size:9.5pt;color:#4a4a4a;line-height:1.5;}
+
+/* ─── GO/NOGO ─── */
+.gng-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+.gng-card{
+  background:var(--white);border:1px solid var(--divider);
+  border-radius:4px;padding:20px;border-left:4px solid transparent;
+  cursor:pointer;transition:box-shadow .2s;
+}
+.gng-card:hover{box-shadow:0 4px 20px rgba(0,0,0,.08);}
+.gng-card.gm1{border-left-color:var(--green);}
+.gng-card.gm2{border-left-color:var(--marine);}
+.gng-card.gm3{border-left-color:var(--gold);}
+
+.gng-num{font-size:7.5pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;margin-bottom:4px;}
+.gm1 .gng-num{color:var(--green);}
+.gm2 .gng-num{color:var(--marine);}
+.gm3 .gng-num{color:var(--gold);}
+.gng-title{font-size:12pt;font-weight:700;color:var(--dark);margin-bottom:3px;}
+.gng-when{font-size:8pt;color:var(--stone);margin-bottom:14px;}
+
+/* Status selector for Go/NoGo */
+.gng-status-row{display:flex;gap:8px;margin-bottom:14px;}
+.status-btn{
+  flex:1;padding:7px 4px;border:1px solid var(--divider);border-radius:3px;
+  background:transparent;cursor:pointer;font-family:var(--font);
+  font-size:8.5pt;font-weight:600;color:var(--stone);transition:all .2s;
+  text-align:center;
+}
+.status-btn:hover{border-color:var(--green);color:var(--green);}
+.status-btn.s-open{border-color:var(--stone);color:var(--stone);}
+.status-btn.s-open.active{background:rgba(183,177,163,.15);border-color:var(--stone);color:var(--dark);}
+.status-btn.s-go{border-color:#006e3a;color:#006e3a;}
+.status-btn.s-go.active{background:rgba(0,66,37,.1);border-color:var(--green);color:var(--green);}
+.status-btn.s-nogo{border-color:#8B1A1A;color:#8B1A1A;}
+.status-btn.s-nogo.active{background:rgba(139,26,26,.1);border-color:#8B1A1A;color:#8B1A1A;}
+
+.criteria-list{list-style:none;}
+.criterion{
+  display:flex;gap:8px;padding:5px 0;
+  border-bottom:1px solid var(--divider);font-size:9.5pt;color:#4a4a4a;line-height:1.4;
+  cursor:pointer;transition:opacity .15s;align-items:flex-start;
+}
+.criterion:last-child{border-bottom:none;}
+.crit-check{
+  width:14px;height:14px;border:1.5px solid var(--divider);
+  border-radius:2px;flex-shrink:0;margin-top:1px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:9px;transition:all .15s;
+}
+.criterion.checked .crit-check{background:var(--green);border-color:var(--green);color:#fff;}
+.criterion.checked{opacity:.6;}
+
+.gng-outcomes{margin-top:12px;display:flex;flex-direction:column;gap:6px;}
+.outcome{
+  padding:7px 10px;border-radius:3px;font-size:9.5pt;font-weight:500;line-height:1.4;
+}
+.outcome.go{background:rgba(0,66,37,.07);color:var(--green);border:1px solid rgba(0,66,37,.18);}
+.outcome.nogo{background:rgba(139,26,26,.07);color:#8B1A1A;border:1px solid rgba(139,26,26,.18);}
+
+/* ─── RISK TABLE ─── */
+.risk-wrap{background:var(--white);border:1px solid var(--divider);border-radius:4px;overflow:hidden;}
+.risk-table{width:100%;border-collapse:collapse;}
+.risk-table thead tr{background:var(--offwhite);border-bottom:2px solid var(--gold);}
+.risk-table th{
+  text-align:left;font-size:8.5pt;font-weight:700;
+  letter-spacing:1px;text-transform:uppercase;color:var(--dark);padding:9px 14px;
+  cursor:pointer;user-select:none;white-space:nowrap;
+}
+.risk-table th:hover{color:var(--green);}
+.risk-table th .sort-arrow{margin-left:4px;opacity:.4;font-size:9px;}
+.risk-table th.sorted .sort-arrow{opacity:1;color:var(--green);}
+.risk-table td{
+  padding:9px 14px;font-size:9.5pt;color:#4a4a4a;
+  border-bottom:1px solid var(--divider);vertical-align:top;
+}
+.risk-table tbody tr:nth-child(even) td{background:var(--offwhite);}
+.risk-table tbody tr:last-child td{border-bottom:none;}
+.risk-table td strong{color:var(--dark);font-weight:600;display:block;margin-bottom:1px;}
+.risk-table tbody tr{cursor:pointer;transition:background .15s;}
+.risk-table tbody tr:hover td{background:rgba(0,66,37,.04);}
+.risk-table tr.filtered-out{display:none;}
+
+.badge{display:inline-block;padding:2px 8px;border-radius:2px;font-size:8pt;font-weight:700;}
+.b-red{background:rgba(139,0,0,.1);color:#8B0000;}
+.b-mid{background:rgba(31,58,95,.1);color:var(--marine);}
+.b-grn{background:rgba(0,66,37,.1);color:var(--green);}
+
+.pb-wrap{background:var(--divider);border-radius:2px;height:5px;min-width:80px;overflow:hidden;}
+.pb{height:100%;border-radius:2px;}
+.pb-r{background:#c94040;}
+.pb-m{background:var(--marine);}
+
+/* ─── DOCUMENT CHECKLIST ─── */
+.doc-phase-tabs{display:flex;gap:4px;margin-bottom:16px;flex-wrap:wrap;}
+.phase-tab{
+  padding:6px 16px;border:1px solid var(--divider);border-radius:3px;
+  background:transparent;cursor:pointer;font-family:var(--font);
+  font-size:8.5pt;font-weight:600;color:var(--stone);transition:all .2s;
+}
+.phase-tab.active{background:var(--green);color:#fff;border-color:var(--green);}
+.phase-tab:hover:not(.active){border-color:var(--green);color:var(--green);}
+
+.doc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.doc-group{background:var(--white);border:1px solid var(--divider);border-radius:4px;padding:16px;}
+.doc-group-title{
+  font-size:8.5pt;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;
+  color:var(--stone);margin-bottom:10px;padding-bottom:7px;border-bottom:1.5px solid var(--gold);
+}
+.doc-item{
+  display:flex;align-items:center;gap:10px;
+  padding:7px 0;border-bottom:1px solid var(--offwhite);
+  font-size:9.5pt;color:#4a4a4a;cursor:pointer;transition:opacity .15s;
+}
+.doc-item:last-child{border-bottom:none;}
+.doc-item:hover{color:var(--dark);}
+.doc-check{
+  width:16px;height:16px;border:1.5px solid var(--divider);
+  border-radius:2px;flex-shrink:0;display:flex;align-items:center;
+  justify-content:center;font-size:9px;transition:all .15s;
+}
+.doc-item.checked .doc-check{background:var(--green);border-color:var(--green);color:#fff;}
+.doc-item.checked{opacity:.55;text-decoration:line-through;}
+.doc-sprint{
+  margin-left:auto;font-size:7.5pt;font-weight:700;
+  color:#fff;background:var(--marine);padding:1px 6px;border-radius:2px;flex-shrink:0;
+}
+.doc-item strong{color:var(--dark);font-weight:600;display:block;}
+
+/* ─── FOOTER ─── */
+footer{
+  background:var(--dark);color:var(--stone);font-size:8pt;
+  padding:18px 40px;border-top:2px solid var(--green);
+  display:flex;justify-content:space-between;align-items:center;
+}
+footer span{color:var(--gold);font-weight:600;}
+
+/* ─── PROGRESS SUMMARY ─── */
+.progress-summary{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:12px;
+  margin-bottom:32px;
+}
+.ps-card{
+  background:var(--white);border:1px solid var(--divider);
+  border-radius:4px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+}
+.ps-icon{font-size:22px;}
+.ps-val{font-size:18pt;font-weight:700;color:var(--green);}
+.ps-desc{font-size:8.5pt;color:var(--stone);}
+
+/* ─── LIST VIEW ─── */
+.list-view{display:none;}
+.list-view.visible{display:block;}
+.grid-view.hidden-view{display:none;}
+.list-sprint{
+  background:var(--white);border:1px solid var(--divider);
+  border-radius:4px;margin-bottom:12px;overflow:hidden;
+}
+.list-sprint-header{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 20px;cursor:pointer;
+  border-left:4px solid transparent;transition:background .15s;
+}
+.list-sprint-header:hover{background:var(--offwhite);}
+.lsh1{border-left-color:var(--green);}
+.lsh2{border-left-color:var(--green2);}
+.lsh3{border-left-color:var(--marine);}
+.lsh4{border-left-color:var(--gold);}
+.list-sprint-body{
+  display:none;padding:0 20px 16px;
+  border-top:1px solid var(--divider);
+}
+.list-sprint-body.open{display:block;}
+.list-sprint-body .task-item{margin-top:10px;}
+
+/* Responsive helper */
+@media(max-width:900px){
+  .sprint-grid,.gng-grid,.doc-grid{grid-template-columns:1fr 1fr;}
+  .ms-row{display:block;}
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-eyebrow">Switch Solutions · Interactieve Projectroadmap · Versie 1.2 · Maart 2026</div>
+  <div class="header-top">
+    <div class="header-title-block">
+      <h1>GTO Roadmap<br><span>Sluizencomplex Terneuzen</span></h1>
+      <div class="header-sub">Netcongestie is een structureel probleem. De GTO is het directe instrument om de Dienstenhaven operationeel te maken vóór Q3 2026. Kwartierdata vormt het fundament — beslissingen op metingen, niet op aannames.</div>
+    </div>
+    <div class="header-meta-block">
+      <div class="header-meta-label">Projectfacts</div>
+      <div class="header-meta-row"><span class="header-meta-key">Start</span><span class="header-meta-val">Maart 2026</span></div>
+      <div class="header-meta-row"><span class="header-meta-key">Deadline</span><span class="header-meta-val">Q3 2026</span></div>
+      <div class="header-meta-row"><span class="header-meta-key">Huidig GTV</span><span class="header-meta-val alert">151 kW / 2 MW</span></div>
+      <div class="header-meta-row"><span class="header-meta-key">Wachtlijst</span><span class="header-meta-val">37,5 MW</span></div>
+      <div class="header-meta-row"><span class="header-meta-key">Boete</span><span class="header-meta-val alert">Actief</span></div>
+    </div>
+  </div>
+  <div class="header-chips">
+    <span class="chip">Multiship</span>
+    <span class="chip">BALU</span>
+    <span class="chip">Rijksvastgoeddienst</span>
+    <span class="chip">Rijkswaterstaat</span>
+    <span class="chip alert">Boete-procedure actief</span>
+    <span class="chip alert">GTV: 151 kW van 2 MW</span>
+  </div>
+</div>
+
+<!-- STICKY CONTROLS -->
+<div class="controls-bar">
+  <div class="ctrl-group">
+    <span class="ctrl-label">Voortgang</span>
+    <div class="slider-wrap">
+      <input type="range" id="progressSlider" min="0" max="100" value="0">
+      <span class="slider-val" id="progressVal">0%</span>
+    </div>
+  </div>
+  <div class="ctrl-divider"></div>
+  <div class="ctrl-group">
+    <span class="ctrl-label">Filter sprint</span>
+    <div class="custom-select">
+      <select id="sprintFilter">
+        <option value="all">Alle sprints</option>
+        <option value="1">Sprint 01 · Verkenning</option>
+        <option value="2">Sprint 02 · Haalbaarheid</option>
+        <option value="3">Sprint 03 · Contractering</option>
+        <option value="4">Sprint 04 · Go-live</option>
+      </select>
+    </div>
+  </div>
+  <div class="ctrl-group">
+    <span class="ctrl-label">Risico filter</span>
+    <div class="custom-select">
+      <select id="riskFilter">
+        <option value="all">Alle risico's</option>
+        <option value="HOOG">Alleen HOOG</option>
+        <option value="MIDDEN">Alleen MIDDEN</option>
+      </select>
+    </div>
+  </div>
+  <div class="ctrl-divider"></div>
+  <div class="ctrl-group">
+    <span class="ctrl-label">Weergave</span>
+    <div class="view-toggle">
+      <button class="view-btn active" id="btnGrid" onclick="setView('grid')">Kaarten</button>
+      <button class="view-btn" id="btnList" onclick="setView('list')">Lijst</button>
+    </div>
+  </div>
+  <div style="margin-left:auto;font-size:8.5pt;color:var(--stone);">
+    Taken afgerond: <strong id="taskCount" style="color:var(--green)">0 / 24</strong>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- PROGRESS SUMMARY -->
+  <div class="progress-summary">
+    <div class="ps-card"><span class="ps-icon">📅</span><div><div class="ps-val" id="sumWeeks">0</div><div class="ps-desc">Weken verstreken</div></div></div>
+    <div class="ps-card"><span class="ps-icon">✅</span><div><div class="ps-val" id="sumTasks">0</div><div class="ps-desc">Taken afgerond</div></div></div>
+    <div class="ps-card"><span class="ps-icon">🎯</span><div><div class="ps-val" id="sumSprint">S1</div><div class="ps-desc">Actieve sprint</div></div></div>
+    <div class="ps-card"><span class="ps-icon">⚡</span><div><div class="ps-val" id="sumDays">192</div><div class="ps-desc">Dagen tot deadline</div></div></div>
+  </div>
+
+  <!-- TIJDLIJN -->
+  <div class="sh" style="margin-top:0"><h2>Tijdlijn</h2><span class="sh-tag">Maart – September 2026</span></div>
+
+  <div class="tl-bar" id="tlBar">
+    <div class="tl-seg ts1" data-sprint="1" onclick="jumpToSprint(1)">
+      <div class="tl-progress" id="tp1"></div>
+      Sprint 01
+    </div>
+    <div class="tl-seg ts2" data-sprint="2" onclick="jumpToSprint(2)">
+      <div class="tl-progress" id="tp2"></div>
+      Sprint 02
+    </div>
+    <div class="tl-seg ts3" data-sprint="3" onclick="jumpToSprint(3)">
+      <div class="tl-progress" id="tp3"></div>
+      Sprint 03
+    </div>
+    <div class="tl-seg ts4" data-sprint="4" onclick="jumpToSprint(4)">
+      <div class="tl-progress" id="tp4"></div>
+      Sprint 04
+    </div>
+  </div>
+  <div class="tl-labels">
+    <div class="tl-lbl">Mrt – Apr 2026</div>
+    <div class="tl-lbl">Apr – Mei 2026</div>
+    <div class="tl-lbl">Mei – Jul 2026</div>
+    <div class="tl-lbl">Jul – Sep 2026</div>
+  </div>
+
+  <!-- SPRINTS GRID VIEW -->
+  <div class="sh"><h2>Sprints</h2><span class="sh-tag">Klik op een sprint voor details</span></div>
+
+  <div class="grid-view">
+    <div class="sprint-grid" id="sprintGrid">
+
+      <!-- SPRINT 1 -->
+      <div class="sprint-card sc1" id="sc1" onclick="toggleSprint(1)">
+        <div class="sc-eyebrow">Sprint 01</div>
+        <div class="sc-title">Verkenning &amp; Data</div>
+        <div class="sc-dates">Maart – April 2026 · 6 weken</div>
+        <div class="sc-progress"><div class="sc-progress-fill" id="spf1" style="width:0%"></div></div>
+        <ul class="task-list" id="tasks1">
+          <li class="task-item" data-sprint="1"><span><strong>Netburenscan aanvragen</strong>Via gemeente-kanaal richting Stedin</span></li>
+          <li class="task-item" data-sprint="1"><span><strong>EAN-codes inventariseren</strong>Alle 4 aansluitingen Dienstenhaven</span></li>
+          <li class="task-item" data-sprint="1"><span><strong>Kwartierdata (P1/P4)</strong>24-maands verbruiksprofielen per EAN</span></li>
+          <li class="task-item" data-sprint="1"><span><strong>Site-bezoek</strong>Ringligging en kabelroutes in kaart</span></li>
+          <li class="task-item" data-sprint="1"><span><strong>Directeursoverleg Stedin</strong>Overleg met Martin Martens (Stedin)</span></li>
+          <li class="task-item" data-sprint="1"><span><strong>Gelijktijdigheidsanalyse</strong>Eerste berekening groeps-GTV indicatie</span></li>
+        </ul>
+        <button class="sc-expand" title="Details">▼</button>
+      </div>
+
+      <!-- SPRINT 2 -->
+      <div class="sprint-card sc2" id="sc2" onclick="toggleSprint(2)">
+        <div class="sc-eyebrow">Sprint 02</div>
+        <div class="sc-title">Haalbaarheid &amp; Ontwerp</div>
+        <div class="sc-dates">April – Mei 2026 · 6 weken</div>
+        <div class="sc-progress"><div class="sc-progress-fill" id="spf2" style="width:0%"></div></div>
+        <ul class="task-list" id="tasks2">
+          <li class="task-item" data-sprint="2"><span><strong>Haalbaarheidsrapport</strong>Stedin bevestigt nettopologie en GTV-indicatie</span></li>
+          <li class="task-item" data-sprint="2"><span><strong>Businesscase opstellen</strong>Tariefsvoordeel, EMS-kosten, ROI</span></li>
+          <li class="task-item" data-sprint="2"><span><strong>Offerte GTO-route (Optie A)</strong>Technisch partner stelt offerte op</span></li>
+          <li class="task-item" data-sprint="2"><span><strong>FLEX-vermogen Stedin</strong>1,8 MW FLEX als overbrugging verkennen</span></li>
+          <li class="task-item" data-sprint="2"><span><strong>Toekomstig gebruik onderbouwen</strong>Walstroom Q3, groeiplannen 0–3 jaar</span></li>
+          <li class="task-item" data-sprint="2"><span><strong>EMS-selectie</strong>Shortlist oplossingen (Emma/PMS)</span></li>
+        </ul>
+        <button class="sc-expand" title="Details">▼</button>
+      </div>
+
+      <!-- SPRINT 3 -->
+      <div class="sprint-card sc3" id="sc3" onclick="toggleSprint(3)">
+        <div class="sc-eyebrow">Sprint 03</div>
+        <div class="sc-title">Contractering &amp; Setup</div>
+        <div class="sc-dates">Mei – Juli 2026 · 8 weken</div>
+        <div class="sc-progress"><div class="sc-progress-fill" id="spf3" style="width:0%"></div></div>
+        <ul class="task-list" id="tasks3">
+          <li class="task-item" data-sprint="3"><span><strong>Juridisch entiteit</strong>Gemachtigde aanwijzen of BV/coöperatie oprichten</span></li>
+          <li class="task-item" data-sprint="3"><span><strong>Onderlinge overeenkomst</strong>Afspraken 4 partijen incl. aansprakelijkheid</span></li>
+          <li class="task-item" data-sprint="3"><span><strong>GTO-aanvraag indienen</strong>Formeel traject starten bij Stedin</span></li>
+          <li class="task-item" data-sprint="3"><span><strong>Transitieperiode vastleggen</strong>3-jaar terugvaloptie per deelnemer</span></li>
+          <li class="task-item" data-sprint="3"><span><strong>Meetinrichtingen controleren</strong>Conform Stedin-technische specificaties</span></li>
+          <li class="task-item" data-sprint="3"><span><strong>Factuurstructuur</strong>Via projectteam Nieuwe Sluis regelen</span></li>
+        </ul>
+        <button class="sc-expand" title="Details">▼</button>
+      </div>
+
+      <!-- SPRINT 4 -->
+      <div class="sprint-card sc4" id="sc4" onclick="toggleSprint(4)">
+        <div class="sc-eyebrow">Sprint 04</div>
+        <div class="sc-title">Implementatie &amp; Go-live</div>
+        <div class="sc-dates">Juli – September 2026 · 8 weken</div>
+        <div class="sc-progress"><div class="sc-progress-fill" id="spf4" style="width:0%"></div></div>
+        <ul class="task-list" id="tasks4">
+          <li class="task-item" data-sprint="4"><span><strong>EMS installatie</strong>Systeem operationeel, realtime monitoring actief</span></li>
+          <li class="task-item" data-sprint="4"><span><strong>GTO ondertekening</strong>Definitief contract Stedin én alle deelnemers</span></li>
+          <li class="task-item" data-sprint="4"><span><strong>Walstroom operationeel</strong>Multiship, BALU en RWS-schepen laden</span></li>
+          <li class="task-item" data-sprint="4"><span><strong>Monitoring opstarten</strong>Wekelijks overleg, EMS-bijsturing actief</span></li>
+          <li class="task-item" data-sprint="4"><span><strong>Boete-procedure afsluiten</strong>151 kW-overschrijding formeel opgelost</span></li>
+          <li class="task-item" data-sprint="4"><span><strong>Parallel: DC-koppeling</strong>Optie B opgestart als langetermijnoplossing</span></li>
+        </ul>
+        <button class="sc-expand" title="Details">▼</button>
+      </div>
+
+    </div><!-- /sprint-grid -->
+
+    <!-- Expandable detail panels -->
+    <div id="detail1" class="sprint-detail">
+      <div class="detail-grid">
+        <div class="detail-col"><h4>Documenten</h4>
+          <div class="detail-doc"><span>📄</span><div><strong>EAN-codes overzicht</strong>Grootverbruikstatus per aansluiting</div></div>
+          <div class="detail-doc"><span>📈</span><div><strong>Kwartierdata P1/P4</strong>24 maanden per EAN</div></div>
+          <div class="detail-doc"><span>🗺️</span><div><strong>Nettopologie rapport</strong>Ringligging en rail-indeling Stedin</div></div>
+        </div>
+        <div class="detail-col"><h4>Risico's deze sprint</h4>
+          <div class="detail-risk"><strong>EAN's niet op dezelfde ring</strong>Uitvoeren netburenscan is mitigatie</div>
+          <div class="detail-risk"><strong>Boete loopt door</strong>FLEX-vermogen aanvragen als tijdelijk vangnet</div>
+        </div>
+        <div class="detail-col"><h4>Verantwoordelijken</h4>
+          <div class="detail-risk"><strong>Lukas (RWS)</strong>Netburenscan aanvragen via gemeente-kanaal</div>
+          <div class="detail-risk"><strong>RWS Utrecht</strong>Kwartierdata aanleveren per EAN</div>
+          <div class="detail-risk"><strong>Technisch partner</strong>Site-bezoek en kabelroute-inventarisatie</div>
+        </div>
+      </div>
+    </div>
+    <div id="detail2" class="sprint-detail">
+      <div class="detail-grid">
+        <div class="detail-col"><h4>Documenten</h4>
+          <div class="detail-doc"><span>📊</span><div><strong>Gelijktijdigheidsanalyse</strong>Piekberekening groeps-GTV</div></div>
+          <div class="detail-doc"><span>💼</span><div><strong>Businesscase GTO</strong>Tarief, EMS-kosten, ROI</div></div>
+          <div class="detail-doc"><span>📑</span><div><strong>Onderbouwing toekomstig gebruik</strong>Walstroom + groeiplannen 0–3 jaar</div></div>
+        </div>
+        <div class="detail-col"><h4>Risico's deze sprint</h4>
+          <div class="detail-risk"><strong>Groeps-GTV onvoldoende</strong>Toekomstig gebruik concreet onderbouwen</div>
+          <div class="detail-risk"><strong>Doorlooptijd Stedin</strong>Vroeg aanvragen, politieke druk inzetten</div>
+        </div>
+        <div class="detail-col"><h4>Verantwoordelijken</h4>
+          <div class="detail-risk"><strong>Technisch partner</strong>Offerte GTO-route + EMS-selectie</div>
+          <div class="detail-risk"><strong>Lukas (RWS)</strong>Coördinatie haalbaarheidsrapport Stedin</div>
+          <div class="detail-risk"><strong>Projectteam</strong>Businesscase en FLEX-vermogen verkenning</div>
+        </div>
+      </div>
+    </div>
+    <div id="detail3" class="sprint-detail">
+      <div class="detail-grid">
+        <div class="detail-col"><h4>Documenten</h4>
+          <div class="detail-doc"><span>🏛️</span><div><strong>Juridische entiteit</strong>Oprichtingsakte gemachtigde / BV</div></div>
+          <div class="detail-doc"><span>🤝</span><div><strong>Onderlinge overeenkomst</strong>4 partijen, aansprakelijkheidsverdeling</div></div>
+          <div class="detail-doc"><span>🔌</span><div><strong>Energiehub-design</strong>Capaciteitsontwerp — vereist door Stedin</div></div>
+        </div>
+        <div class="detail-col"><h4>Risico's deze sprint</h4>
+          <div class="detail-risk"><strong>Partij haakt af</strong>3-jaar transitieperiode als terugvaloptie</div>
+          <div class="detail-risk"><strong>Aansprakelijkheid blokkeert</strong>Verzekering + interne verdeling</div>
+        </div>
+        <div class="detail-col"><h4>Verantwoordelijken</h4>
+          <div class="detail-risk"><strong>Juridisch adviseur</strong>Entiteit oprichten, contracten opstellen</div>
+          <div class="detail-risk"><strong>Alle 4 partijen</strong>Intentieverklaring en GTO-aanvraag tekenen</div>
+          <div class="detail-risk"><strong>Projectteam</strong>Factuurstructuur via Nieuwe Sluis</div>
+        </div>
+      </div>
+    </div>
+    <div id="detail4" class="sprint-detail">
+      <div class="detail-grid">
+        <div class="detail-col"><h4>Documenten</h4>
+          <div class="detail-doc"><span>📃</span><div><strong>GTO-contract Stedin</strong>Definitief incl. groeps-GTV vastgesteld</div></div>
+          <div class="detail-doc"><span>📡</span><div><strong>Monitoring protocol</strong>Wekelijks overleg en bijsturingsprocedure</div></div>
+          <div class="detail-doc"><span>🛡️</span><div><strong>Verzekering aansprakelijkheid</strong>Dekking overschrijding groeps-GTV</div></div>
+        </div>
+        <div class="detail-col"><h4>Risico's deze sprint</h4>
+          <div class="detail-risk"><strong>Walstroom niet tijdig</strong>DC-koppeling parallel als vangnet</div>
+          <div class="detail-risk"><strong>EMS-falen</strong>Uitgebreide testfase vóór go-live</div>
+        </div>
+        <div class="detail-col"><h4>Verantwoordelijken</h4>
+          <div class="detail-risk"><strong>Technisch partner</strong>EMS-installatie en testen op locatie</div>
+          <div class="detail-risk"><strong>Alle partijen</strong>GTO-ondertekening en monitoring</div>
+          <div class="detail-risk"><strong>RWS</strong>Operationele go-live walstroom Q3</div>
+        </div>
+      </div>
+    </div>
+  </div><!-- /grid-view -->
+
+  <!-- LIST VIEW -->
+  <div class="list-view" id="listView">
+    <div class="list-sprint">
+      <div class="list-sprint-header lsh1" onclick="toggleList(this)">
+        <span style="font-size:8pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green)">Sprint 01</span>
+        <span style="font-weight:700;color:var(--dark)">Verkenning &amp; Data</span>
+        <span style="font-size:8pt;color:var(--stone);margin-left:auto">Mrt – Apr 2026</span>
+        <span style="font-size:11px;color:var(--stone);margin-left:8px">▼</span>
+      </div>
+      <div class="list-sprint-body">
+        <div class="task-item"><span><strong>Netburenscan aanvragen</strong>Via gemeente-kanaal richting Stedin</span></div>
+        <div class="task-item"><span><strong>EAN-codes inventariseren</strong>Alle 4 aansluitingen Dienstenhaven</span></div>
+        <div class="task-item"><span><strong>Kwartierdata (P1/P4)</strong>24-maands verbruiksprofielen per EAN</span></div>
+        <div class="task-item"><span><strong>Site-bezoek</strong>Ringligging en kabelroutes in kaart</span></div>
+        <div class="task-item"><span><strong>Directeursoverleg Stedin</strong>Overleg met Martin Martens</span></div>
+        <div class="task-item"><span><strong>Gelijktijdigheidsanalyse</strong>Eerste berekening groeps-GTV indicatie</span></div>
+      </div>
+    </div>
+    <div class="list-sprint">
+      <div class="list-sprint-header lsh2" onclick="toggleList(this)">
+        <span style="font-size:8pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--green2)">Sprint 02</span>
+        <span style="font-weight:700;color:var(--dark)">Haalbaarheid &amp; Ontwerp</span>
+        <span style="font-size:8pt;color:var(--stone);margin-left:auto">Apr – Mei 2026</span>
+        <span style="font-size:11px;color:var(--stone);margin-left:8px">▼</span>
+      </div>
+      <div class="list-sprint-body">
+        <div class="task-item"><span><strong>Haalbaarheidsrapport</strong>Stedin bevestigt nettopologie en GTV-indicatie</span></div>
+        <div class="task-item"><span><strong>Businesscase opstellen</strong>Tariefsvoordeel, EMS-kosten, ROI</span></div>
+        <div class="task-item"><span><strong>Offerte GTO-route</strong>Technisch partner stelt offerte op</span></div>
+        <div class="task-item"><span><strong>FLEX-vermogen Stedin</strong>1,8 MW FLEX als overbrugging verkennen</span></div>
+        <div class="task-item"><span><strong>Toekomstig gebruik onderbouwen</strong>Walstroom Q3 + groeiplannen</span></div>
+        <div class="task-item"><span><strong>EMS-selectie</strong>Shortlist oplossingen (Emma/PMS)</span></div>
+      </div>
+    </div>
+    <div class="list-sprint">
+      <div class="list-sprint-header lsh3" onclick="toggleList(this)">
+        <span style="font-size:8pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--marine)">Sprint 03</span>
+        <span style="font-weight:700;color:var(--dark)">Contractering &amp; Setup</span>
+        <span style="font-size:8pt;color:var(--stone);margin-left:auto">Mei – Jul 2026</span>
+        <span style="font-size:11px;color:var(--stone);margin-left:8px">▼</span>
+      </div>
+      <div class="list-sprint-body">
+        <div class="task-item"><span><strong>Juridisch entiteit</strong>Gemachtigde aanwijzen of BV/coöperatie oprichten</span></div>
+        <div class="task-item"><span><strong>Onderlinge overeenkomst</strong>Afspraken 4 partijen incl. aansprakelijkheid</span></div>
+        <div class="task-item"><span><strong>GTO-aanvraag indienen</strong>Formeel traject starten bij Stedin</span></div>
+        <div class="task-item"><span><strong>Transitieperiode vastleggen</strong>3-jaar terugvaloptie per deelnemer</span></div>
+        <div class="task-item"><span><strong>Meetinrichtingen controleren</strong>Conform Stedin-technische specificaties</span></div>
+        <div class="task-item"><span><strong>Factuurstructuur</strong>Via projectteam Nieuwe Sluis regelen</span></div>
+      </div>
+    </div>
+    <div class="list-sprint">
+      <div class="list-sprint-header lsh4" onclick="toggleList(this)">
+        <span style="font-size:8pt;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold)">Sprint 04</span>
+        <span style="font-weight:700;color:var(--dark)">Implementatie &amp; Go-live</span>
+        <span style="font-size:8pt;color:var(--stone);margin-left:auto">Jul – Sep 2026</span>
+        <span style="font-size:11px;color:var(--stone);margin-left:8px">▼</span>
+      </div>
+      <div class="list-sprint-body">
+        <div class="task-item"><span><strong>EMS installatie</strong>Systeem operationeel, realtime monitoring actief</span></div>
+        <div class="task-item"><span><strong>GTO ondertekening</strong>Definitief contract Stedin én alle deelnemers</span></div>
+        <div class="task-item"><span><strong>Walstroom operationeel</strong>Multiship, BALU en RWS-schepen laden</span></div>
+        <div class="task-item"><span><strong>Monitoring opstarten</strong>Wekelijks overleg, EMS-bijsturing actief</span></div>
+        <div class="task-item"><span><strong>Boete-procedure afsluiten</strong>151 kW-overschrijding formeel opgelost</span></div>
+        <div class="task-item"><span><strong>Parallel: DC-koppeling</strong>Optie B opgestart als langetermijnoplossing</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MIJLPALEN -->
+  <div class="sh"><h2>Mijlpalen</h2><span class="sh-tag">Klik voor details</span></div>
+
+  <div class="ms-row" id="msRow">
+    <div class="ms-dot" id="ms0" onclick="showMilestone(0)" title="Netburenscan">🔭</div>
+    <div class="ms-connector" id="mc0"></div>
+    <div class="ms-dot" id="ms1" onclick="showMilestone(1)" title="Data bevestigd">📊</div>
+    <div class="ms-connector" id="mc1"></div>
+    <div class="ms-dot" id="ms2" onclick="showMilestone(2)" title="Bestuurlijk Go">✅</div>
+    <div class="ms-connector" id="mc2"></div>
+    <div class="ms-dot" id="ms3" onclick="showMilestone(3)" title="GTO Ondertekend">📝</div>
+    <div class="ms-connector" id="mc3"></div>
+    <div class="ms-dot ms-critical" id="ms4" onclick="showMilestone(4)" title="Walstroom Go-live">⚡</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;margin-bottom:12px;padding:0 0;">
+    <div style="font-size:7.5pt;color:var(--stone);text-align:center;width:38px">Mrt W1</div>
+    <div style="flex:1"></div>
+    <div style="font-size:7.5pt;color:var(--stone);text-align:center;width:38px">Apr W4</div>
+    <div style="flex:1"></div>
+    <div style="font-size:7.5pt;color:var(--stone);text-align:center;width:38px">Mei W10</div>
+    <div style="flex:1"></div>
+    <div style="font-size:7.5pt;color:var(--stone);text-align:center;width:38px">Jul W18</div>
+    <div style="flex:1"></div>
+    <div style="font-size:7.5pt;color:var(--stone);text-align:center;width:38px;color:#c94040;font-weight:700">Sep '26</div>
+  </div>
+
+  <div id="msInfo" class="ms-info-strip"></div>
+
+  <!-- GO / NO-GO -->
+  <div class="sh"><h2>Go / No-Go momenten</h2><span class="sh-tag">Stel status in per beslismoment</span></div>
+  <div class="gng-grid">
+
+    <div class="gng-card gm1">
+      <div class="gng-num">Go/No-Go 01</div>
+      <div class="gng-title">Technische haalbaarheid</div>
+      <div class="gng-when">≈ Week 6 · Begin april 2026</div>
+      <div class="gng-status-row">
+        <button class="status-btn s-open active" onclick="setGnG(0,'open',this)">— Open</button>
+        <button class="status-btn s-go" onclick="setGnG(0,'go',this)">✓ GO</button>
+        <button class="status-btn s-nogo" onclick="setGnG(0,'nogo',this)">✗ No-Go</button>
+      </div>
+      <ul class="criteria-list">
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>EAN's op dezelfde middenspanningsring bevestigd</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Groeps-GTV indicatie ≥ 1,5 MW</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Geen blokkerende rail-eis (&gt;1.750 kVA)</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Kwartierdata beschikbaar voor analyse</li>
+      </ul>
+      <div class="gng-outcomes">
+        <div class="outcome go">✓ GO — Door naar haalbaarheidsrapport en businesscase</div>
+        <div class="outcome nogo">✗ NO-GO — DC-koppeling (Optie B) wordt primaire route</div>
+      </div>
+    </div>
+
+    <div class="gng-card gm2">
+      <div class="gng-num">Go/No-Go 02</div>
+      <div class="gng-title">Bestuurlijk commitment</div>
+      <div class="gng-when">≈ Week 10 · Begin mei 2026</div>
+      <div class="gng-status-row">
+        <button class="status-btn s-open active" onclick="setGnG(1,'open',this)">— Open</button>
+        <button class="status-btn s-go" onclick="setGnG(1,'go',this)">✓ GO</button>
+        <button class="status-btn s-nogo" onclick="setGnG(1,'nogo',this)">✗ No-Go</button>
+      </div>
+      <ul class="criteria-list">
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Alle 4 partijen tekenen intentieverklaring</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Gemachtigde aangewezen of entiteit opgericht</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Businesscase goedgekeurd</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Geen partij die GTO blokkeert</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Budget beschikbaar (EMS + juridisch + aanvraag)</li>
+      </ul>
+      <div class="gng-outcomes">
+        <div class="outcome go">✓ GO — Formele GTO-aanvraag indienen bij Stedin</div>
+        <div class="outcome nogo">✗ NO-GO — Escaleren via bestuurlijk kanaal Den Haag</div>
+      </div>
+    </div>
+
+    <div class="gng-card gm3">
+      <div class="gng-num">Go/No-Go 03</div>
+      <div class="gng-title">Operationele gereedheid</div>
+      <div class="gng-when">≈ Week 20 · Augustus 2026</div>
+      <div class="gng-status-row">
+        <button class="status-btn s-open active" onclick="setGnG(2,'open',this)">— Open</button>
+        <button class="status-btn s-go" onclick="setGnG(2,'go',this)">✓ GO</button>
+        <button class="status-btn s-nogo" onclick="setGnG(2,'nogo',this)">✗ No-Go</button>
+      </div>
+      <ul class="criteria-list">
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>GTO ondertekend door Stedin en alle deelnemers</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>EMS geïnstalleerd en getest op locatie</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Meetinrichtingen goedgekeurd door Stedin</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Factuurstructuur en verrekening ingericht</li>
+        <li class="criterion" onclick="toggleCriterion(this)"><span class="crit-check"></span>Walstroom-infrastructuur technisch gereed</li>
+      </ul>
+      <div class="gng-outcomes">
+        <div class="outcome go">✓ GO — Walstroom operationeel Q3 2026. Boete sluit.</div>
+        <div class="outcome nogo">✗ NO-GO — FLEX-vermogen activeren als overbrugging</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- DOCUMENTEN -->
+  <div class="sh"><h2>Documenten checklist</h2><span class="sh-tag">Klik om af te vinken</span></div>
+
+  <div class="doc-phase-tabs">
+    <button class="phase-tab active" onclick="setDocPhase('all',this)">Alle fasen</button>
+    <button class="phase-tab" onclick="setDocPhase('s1s2',this)">Sprint 1–2</button>
+    <button class="phase-tab" onclick="setDocPhase('s3',this)">Sprint 3</button>
+    <button class="phase-tab" onclick="setDocPhase('s4',this)">Sprint 4</button>
+  </div>
+
+  <div class="doc-grid" id="docGrid">
+    <div class="doc-group" data-phase="s1s2">
+      <div class="doc-group-title">Sprint 1–2 · Verkenning &amp; Haalbaarheid</div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>EAN-codes overzicht</strong>Grootverbruikstatus per aansluiting</div><span class="doc-sprint">S1</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Kwartierdata (P1/P4)</strong>24 maanden per EAN</div><span class="doc-sprint">S1</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Nettopologie rapport</strong>Ringligging en rail-indeling Stedin</div><span class="doc-sprint">S1</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Gelijktijdigheidsanalyse</strong>Piekberekening en groeps-GTV indicatie</div><span class="doc-sprint">S2</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Businesscase GTO</strong>Tarief, EMS-kosten, ROI-berekening</div><span class="doc-sprint">S2</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Onderbouwing toekomstig gebruik</strong>Walstroom Q3 + groeiplannen 0–3 jaar</div><span class="doc-sprint">S2</span></div>
+    </div>
+    <div class="doc-group" data-phase="s3">
+      <div class="doc-group-title">Sprint 3 · Contractering</div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Juridische entiteit</strong>Oprichtingsakte gemachtigde of BV</div><span class="doc-sprint">S3</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Onderlinge overeenkomst</strong>4 partijen, aansprakelijkheidsverdeling</div><span class="doc-sprint">S3</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Intentieverklaring deelnemers</strong>Handtekening alle 4 partijen</div><span class="doc-sprint">S3</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>EMS-specificaties</strong>Technisch ontwerp energiehub</div><span class="doc-sprint">S3</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Energiehub-design</strong>Capaciteitsontwerp — vereist door Stedin</div><span class="doc-sprint">S3</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Individuele aansluitovereenkomsten</strong>Blijven intact bij Stedin</div><span class="doc-sprint">S3</span></div>
+    </div>
+    <div class="doc-group" data-phase="s4">
+      <div class="doc-group-title">Sprint 4 · Go-live</div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>GTO-contract Stedin</strong>Definitief incl. groeps-GTV vastgesteld</div><span class="doc-sprint">S4</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>EMS goedkeuring Stedin</strong>Meetinrichtingen conform specificaties</div><span class="doc-sprint">S4</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Factuur- en verrekenmodel</strong>Interne doorbelasting en ESP</div><span class="doc-sprint">S4</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Transitieperiode-keuze</strong>3-jaar terugvaloptie per lid</div><span class="doc-sprint">S4</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Monitoring protocol</strong>Wekelijks overleg en bijsturingsprocedure</div><span class="doc-sprint">S4</span></div>
+      <div class="doc-item" onclick="toggleDoc(this)"><div class="doc-check"></div><div><strong>Verzekering aansprakelijkheid</strong>Dekking overschrijding groeps-GTV</div><span class="doc-sprint">S4</span></div>
+    </div>
+  </div>
+
+  <!-- RISICO'S -->
+  <div class="sh"><h2>Risico's &amp; mitigaties</h2><span class="sh-tag">Sorteerbaar · Filterbaar via dropdown</span></div>
+  <div class="risk-wrap">
+    <table class="risk-table" id="riskTable">
+      <thead>
+        <tr>
+          <th onclick="sortTable(0)">Risico <span class="sort-arrow">↕</span></th>
+          <th onclick="sortTable(1)">Ernst <span class="sort-arrow">↕</span></th>
+          <th>Mitigatie</th>
+          <th onclick="sortTable(3)">Sprint <span class="sort-arrow">↕</span></th>
+          <th>Kans</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-ernst="HOOG">
+          <td><strong>Partij haakt af → GTO vervalt</strong>Uittreden één deelnemer maakt volledige GTO ongeldig</td>
+          <td><span class="badge b-red">HOOG</span></td>
+          <td>Transitieperiode 3 jaar bieden; juridische bindingsclausule in onderlinge overeenkomst</td>
+          <td><span class="badge b-grn">S3</span></td>
+          <td><div class="pb-wrap"><div class="pb pb-r" style="width:70%"></div></div></td>
+        </tr>
+        <tr data-ernst="HOOG">
+          <td><strong>EAN's niet op dezelfde ring</strong>Nettechnisch kunnen aansluitingen niet worden gebundeld</td>
+          <td><span class="badge b-red">HOOG</span></td>
+          <td>Netburenscan direct uitvoeren; groepscontract omgeving als alternatief</td>
+          <td><span class="badge b-grn">S1</span></td>
+          <td><div class="pb-wrap"><div class="pb pb-m" style="width:30%"></div></div></td>
+        </tr>
+        <tr data-ernst="MIDDEN">
+          <td><strong>Groeps-GTV onvoldoende (&lt;1,5 MW)</strong>Stedin kent te laag GTV toe door lage gelijktijdigheid</td>
+          <td><span class="badge b-mid">MIDDEN</span></td>
+          <td>Toekomstig gebruik concreet onderbouwen; FLEX 1,8 MW als aanvulling</td>
+          <td><span class="badge b-grn">S2</span></td>
+          <td><div class="pb-wrap"><div class="pb pb-m" style="width:45%"></div></div></td>
+        </tr>
+        <tr data-ernst="HOOG">
+          <td><strong>Boete overschrijding loopt door</strong>151 kW-grens overschreden vóór GTO operationeel</td>
+          <td><span class="badge b-red">HOOG</span></td>
+          <td>FLEX-vermogen als overbrugging aanvragen; verbruik continu bewaken</td>
+          <td><span class="badge b-grn">S1–S4</span></td>
+          <td><div class="pb-wrap"><div class="pb pb-r" style="width:65%"></div></div></td>
+        </tr>
+        <tr data-ernst="MIDDEN">
+          <td><strong>Aansprakelijkheid blokkeert partij</strong>Multiship of BALU weigert te tekenen vanwege schaderisico</td>
+          <td><span class="badge b-mid">MIDDEN</span></td>
+          <td>Intern verdelen via overeenkomst; verzekering afsluiten; single-entity optie</td>
+          <td><span class="badge b-grn">S3</span></td>
+          <td><div class="pb-wrap"><div class="pb pb-m" style="width:40%"></div></div></td>
+        </tr>
+        <tr data-ernst="MIDDEN">
+          <td><strong>Doorlooptijd Stedin te lang</strong>GTO-verwerking vertraagt — systemen niet ingericht</td>
+          <td><span class="badge b-mid">MIDDEN</span></td>
+          <td>Vroeg starten; druk via directeursoverleg; DC-koppeling parallel opstarten</td>
+          <td><span class="badge b-grn">S1</span></td>
+          <td><div class="pb-wrap"><div class="pb pb-m" style="width:50%"></div></div></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div><!-- /main -->
+
+<footer>
+  <span>Switch Solutions</span> — Vertrouwelijk, uitsluitend voor intern gebruik en geautoriseerde partners
+  <span>GTO Roadmap Terneuzen · Interactief · Versie 1.2 · Maart 2026</span>
+</footer>
+
+<script>
+// ─── STATE ───
+let currentView = 'grid';
+let expandedSprint = null;
+const TOTAL_TASKS = 24;
+
+const milestoneData = [
+  {icon:'🔭', date:'Week 1–2 · Maart 2026', name:'Netburenscan gestart', desc:'Stedin-verzoek ingediend via gemeente-kanaal. Lukas (RWS) coördineert.', cls:''},
+  {icon:'📊', date:'Week 4 · April 2026', name:'Data & Ring bevestigd', desc:'Stedin bevestigt welke EAN\'s op dezelfde ring liggen. GTV-indicatie ontvangen.', cls:''},
+  {icon:'✅', date:'Week 10 · Mei 2026', name:'Bestuurlijk Go', desc:'Alle 4 partijen akkoord. Gemachtigde aangewezen. Formele GTO-aanvraag ingediend bij Stedin.', cls:'ms-s-gold'},
+  {icon:'📝', date:'Week 18 · Juli 2026', name:'GTO Ondertekend', desc:'Definitief contract getekend. EMS operationeel. Groeps-GTV vastgesteld door Stedin.', cls:'ms-s-gold'},
+  {icon:'⚡', date:'September 2026 · Deadline', name:'Walstroom Go-live', desc:'Schepen Multiship & BALU kunnen aanleggen en laden. Boete-procedure formeel gesloten.', cls:'ms-s-critical'},
+];
+
+let activeMilestone = null;
+
+// ─── PROGRESS SLIDER ───
+const slider = document.getElementById('progressSlider');
+const valEl = document.getElementById('progressVal');
+
+slider.addEventListener('input', function() {
+  const v = parseInt(this.value);
+  valEl.textContent = v + '%';
+  updateProgress(v);
+  updateSliderTrack(this);
+});
+
+function updateSliderTrack(el) {
+  const pct = ((el.value - el.min) / (el.max - el.min)) * 100;
+  el.style.setProperty('--pct', pct + '%');
+}
+updateSliderTrack(slider);
+
+function updateProgress(v) {
+  // Sprint progress fills — each sprint is 25%
+  const s1 = Math.min(100, Math.max(0, (v / 25) * 100));
+  const s2 = Math.min(100, Math.max(0, ((v - 25) / 25) * 100));
+  const s3 = Math.min(100, Math.max(0, ((v - 50) / 25) * 100));
+  const s4 = Math.min(100, Math.max(0, ((v - 75) / 25) * 100));
+
+  document.getElementById('spf1').style.width = s1 + '%';
+  document.getElementById('spf2').style.width = s2 + '%';
+  document.getElementById('spf3').style.width = s3 + '%';
+  document.getElementById('spf4').style.width = s4 + '%';
+
+  // Timeline segments progress overlay
+  ['tp1','tp2','tp3','tp4'].forEach((id,i) => {
+    const pct = [s1,s2,s3,s4][i];
+    document.getElementById(id).style.width = pct + '%';
+  });
+
+  // Tasks auto-check based on progress
+  const tasks = document.querySelectorAll('.task-item');
+  const totalTasks = tasks.length;
+  const doneTasks = Math.round((v / 100) * totalTasks);
+  tasks.forEach((t, i) => {
+    if(i < doneTasks) t.classList.add('done');
+    else t.classList.remove('done');
+  });
+
+  // Milestones
+  // ms0 at 5%, ms1 at 20%, ms2 at 40%, ms3 at 65%, ms4 at 100%
+  const msThresholds = [5, 20, 40, 65, 100];
+  msThresholds.forEach((thresh, i) => {
+    const dot = document.getElementById('ms'+i);
+    dot.classList.remove('ms-passed','ms-active');
+    if(v >= thresh) dot.classList.add('ms-passed');
+    else if(v >= thresh - 10) dot.classList.add('ms-active');
+    if(i===4) { dot.classList.add('ms-critical'); }
+  });
+  // connectors
+  const connThresh = [5,20,40,65];
+  connThresh.forEach((thresh,i) => {
+    const c = document.getElementById('mc'+i);
+    if(c) {
+      if(v >= thresh) c.classList.add('passed');
+      else c.classList.remove('passed');
+    }
+  });
+
+  // Active sprint indicator
+  let activeSprint = 'S1';
+  if(v >= 75) activeSprint = 'S4';
+  else if(v >= 50) activeSprint = 'S3';
+  else if(v >= 25) activeSprint = 'S2';
+  document.getElementById('sumSprint').textContent = activeSprint;
+
+  // Summary cards
+  document.getElementById('sumWeeks').textContent = Math.round(v * 0.24);
+  document.getElementById('sumTasks').textContent = doneTasks;
+  document.getElementById('sumDays').textContent = Math.max(0, Math.round(192 - (v/100)*192));
+  document.getElementById('taskCount').textContent = doneTasks + ' / ' + totalTasks;
+}
+
+// ─── SPRINT FILTER ───
+document.getElementById('sprintFilter').addEventListener('change', function() {
+  const val = this.value;
+  document.querySelectorAll('.sprint-card').forEach((c,i) => {
+    const num = i+1;
+    if(val === 'all' || val == num) {
+      c.classList.remove('dimmed-card');
+    } else {
+      c.classList.add('dimmed-card');
+    }
+  });
+  document.querySelectorAll('.tl-seg').forEach((s,i) => {
+    const num = i+1;
+    if(val === 'all' || val == num) s.classList.remove('dimmed');
+    else s.classList.add('dimmed');
+  });
+});
+
+// ─── RISK FILTER ───
+document.getElementById('riskFilter').addEventListener('change', function() {
+  const val = this.value;
+  document.querySelectorAll('#riskTable tbody tr').forEach(row => {
+    const ernst = row.dataset.ernst;
+    if(val === 'all' || ernst === val) row.classList.remove('filtered-out');
+    else row.classList.add('filtered-out');
+  });
+});
+
+// ─── VIEW TOGGLE ───
+function setView(v) {
+  currentView = v;
+  document.getElementById('btnGrid').classList.toggle('active', v==='grid');
+  document.getElementById('btnList').classList.toggle('active', v==='list');
+  document.querySelector('.grid-view').classList.toggle('hidden-view', v==='list');
+  document.getElementById('listView').classList.toggle('visible', v==='list');
+}
+
+// ─── SPRINT EXPAND ───
+function toggleSprint(n) {
+  const card = document.getElementById('sc'+n);
+  const detail = document.getElementById('detail'+n);
+  if(expandedSprint === n) {
+    card.classList.remove('expanded');
+    detail.classList.remove('visible');
+    expandedSprint = null;
+  } else {
+    if(expandedSprint) {
+      document.getElementById('sc'+expandedSprint).classList.remove('expanded');
+      document.getElementById('detail'+expandedSprint).classList.remove('visible');
+    }
+    card.classList.add('expanded');
+    detail.classList.add('visible');
+    expandedSprint = n;
+  }
+}
+
+// ─── TIMELINE CLICK ───
+function jumpToSprint(n) {
+  document.getElementById('sprintFilter').value = n;
+  document.getElementById('sprintFilter').dispatchEvent(new Event('change'));
+}
+
+// ─── LIST VIEW ACCORDION ───
+function toggleList(header) {
+  const body = header.nextElementSibling;
+  body.classList.toggle('open');
+}
+
+// ─── MILESTONES ───
+function showMilestone(i) {
+  const strip = document.getElementById('msInfo');
+  if(activeMilestone === i) {
+    strip.classList.remove('visible','ms-s-critical','ms-s-gold');
+    activeMilestone = null;
+    return;
+  }
+  activeMilestone = i;
+  const m = milestoneData[i];
+  strip.className = 'ms-info-strip visible ' + m.cls;
+  strip.innerHTML = `
+    <div style="min-width:120px">
+      <div style="font-size:24px;margin-bottom:4px">${m.icon}</div>
+      <div class="ms-info-date">${m.date}</div>
+    </div>
+    <div class="ms-info-body">
+      <h4>${m.name}</h4>
+      <p>${m.desc}</p>
+    </div>`;
+}
+
+// ─── GO/NO-GO STATUS ───
+function setGnG(cardIdx, status, btn) {
+  const row = btn.closest('.gng-status-row');
+  row.querySelectorAll('.status-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const card = btn.closest('.gng-card');
+  card.style.opacity = status === 'nogo' ? '0.85' : '1';
+}
+
+// ─── CRITERION TOGGLE ───
+function toggleCriterion(el) {
+  el.classList.toggle('checked');
+  const check = el.querySelector('.crit-check');
+  check.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ─── DOC CHECK ───
+function toggleDoc(el) {
+  el.classList.toggle('checked');
+  const check = el.querySelector('.doc-check');
+  check.textContent = el.classList.contains('checked') ? '✓' : '';
+}
+
+// ─── DOC PHASE TABS ───
+function setDocPhase(phase, btn) {
+  document.querySelectorAll('.phase-tab').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.doc-group').forEach(g => {
+    if(phase === 'all' || g.dataset.phase === phase) g.style.display = '';
+    else g.style.display = 'none';
+  });
+}
+
+// ─── TABLE SORT ───
+let sortCol = -1, sortAsc = true;
+function sortTable(col) {
+  const tbody = document.querySelector('#riskTable tbody');
+  const rows = Array.from(tbody.querySelectorAll('tr'));
+  const ths = document.querySelectorAll('#riskTable th');
+  ths.forEach((th,i) => {
+    th.classList.toggle('sorted', i===col);
+    const arr = th.querySelector('.sort-arrow');
+    if(arr) arr.textContent = i===col ? (sortAsc ? '↑' : '↓') : '↕';
+  });
+  if(sortCol === col) sortAsc = !sortAsc;
+  else { sortCol = col; sortAsc = true; }
+  rows.sort((a,b) => {
+    const aT = a.cells[col].textContent.trim();
+    const bT = b.cells[col].textContent.trim();
+    return sortAsc ? aT.localeCompare(bT) : bT.localeCompare(aT);
+  });
+  rows.forEach(r => tbody.appendChild(r));
+}
+</script>
+</body>
+</html>
